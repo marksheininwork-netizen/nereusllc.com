@@ -1,0 +1,27 @@
+name: Visual check against live site
+# Run by hand. Screenshots https://nereusllc.com and this copy (served from site/) at 1440px and 390px,
+# compares them, and saves the pictures and numbers on the parity-screenshots branch.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - name: Compare
+        run: |
+          (cd site && python3 -m http.server 8080 >/dev/null 2>&1 &) ; sleep 2
+          python3 -I scripts/visual_check.py https://nereusllc.com/ http://localhost:8080/ /tmp/shots
+      - name: Save screenshots to parity-screenshots branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan parity-screenshots
+          git rm -rq --cached . ; rm -rf ./*
+          cp /tmp/shots/* .
+          git add *.png result.json
+          git commit -qm "Visual parity screenshots for ${GITHUB_SHA::7}"
+          git push -f origin parity-screenshots
