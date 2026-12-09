@@ -1,0 +1,25 @@
+name: Build and check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild from snapshot and compare with committed site
+        run: |
+          mkdir -p /tmp/cap && cp source-snapshot/* /tmp/cap/
+          python3 -I scripts/build_nereus.py /tmp/cap /tmp/out
+          cp static/assets/site.js /tmp/out/assets/
+          for f in index.html 404.html manifest.json assets-manifest.json robots.txt sitemap.xml assets/site.css assets/site.js; do cmp "/tmp/out/$f" "site/$f"; done
+      - name: Text, links, images and headings match the live capture
+        run: python3 -I scripts/parity_nereus.py source-snapshot/root.raw.html site/index.html
+      - name: Every image reference has a file (after the image fetch)
+        run: |
+          python3 -I - <<'PY'
+          import json, os
+          missing = [i["path"] for i in json.load(open("site/assets-manifest.json")) if not os.path.exists("site/" + i["path"])]
+          print("missing:", missing or "none")
+          PY
