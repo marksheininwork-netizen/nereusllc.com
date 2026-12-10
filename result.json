@@ -1,0 +1,35 @@
+{
+  "desktop": {
+    "live_size": [
+      1440,
+      4345
+    ],
+    "copy_size": [
+      1440,
+      4345
+    ],
+    "pixels_different_pct": 0.002
+  },
+  "phone": {
+    "live_size": [
+      390,
+      5569
+    ],
+    "copy_size": [
+      390,
+      5569
+    ],
+    "pixels_different_pct": 0.005
+  },
+  "phone-menu": {
+    "live_size": [
+      390,
+      844
+    ],
+    "copy_size": [
+      390,
+      844
+    ],
+    "pixels_different_pct": 0.036
+  }
+}
