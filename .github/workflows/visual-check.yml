@@ -20,7 +20,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --orphan parity-screenshots
-          git rm -rq --cached . ; rm -rf ./*
+          rm -rf ./*
           cp /tmp/shots/* .
           git add *.png result.json
           git commit -qm "Visual parity screenshots for ${GITHUB_SHA::7}"
