@@ -30,14 +30,21 @@ its stylesheet, app bundle, web manifest, robots.txt and sitemap.xml. Live site 
 
 | Path | Page | Text | Links | Images (src + alt) | Headings | Title + meta | Layout |
 |---|---|---|---|---|---|---|---|
-| `/` | Nereus LLC | pass (330 words) | pass (16) | pass (6) | pass (8) | pass | not verified in a browser yet |
-| any other path | Page Not Found | pass (copied from live render) | – | – | pass | pass | not verified in a browser yet |
+| `/` | Nereus LLC | pass (330 words) | pass (16) | pass (6) | pass (8) | pass | pass (1440px: 0.002% pixels differ; 390px: 0.005%; 390px menu open: 0.036%) |
+| any other path | Page Not Found | pass (copied from live render) | – | – | pass | pass | same markup and classes as live (not screenshotted) |
+
+Layout was checked on 2026-12-10 by the **Visual check against live site** workflow: it screenshots
+https://nereusllc.com and this copy in the same browser after scrolling, and compares every pixel.
+Page heights match exactly (4345px desktop, 5569px phone). Pictures and numbers are on the
+`parity-screenshots` branch. The tiny remaining differences are font anti-aliasing.
+
+**Pages passing every check: 1/1.**
 
 ## Images
 
 The Base44 media host can't be reached from the build sandbox, so the **Fetch original images**
 workflow (Actions tab) downloads each file in `site/assets-manifest.json` into `site/images/`, checks
-it is a real image, and commits it.
+it is a real image, and commits it. Run on 2026-12-09: all 11 files copied (real PNGs, original sizes).
 
 ## Not copied
 
