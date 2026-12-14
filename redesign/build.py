@@ -21,7 +21,7 @@ kit.CONFIG.update({
     "footer_cols": [("Quick Links", [("About", "/#about"), ("Products", "/#products"), ("Contact", "/#contact")]),
                     ("Contact", [("info@nereusllc.com", "mailto:info@nereusllc.com"), ("a.tsudikman@nereusllc.com", "mailto:a.tsudikman@nereusllc.com"), ("United States", None)])],
     "footer_note": "International Commodity Trading", "foot_big": "Nereus LLC",
-    "home_title": "Nereus LLC | International Commodity Trading", "og_image": "og-image.png",
+    "home_title": "Nereus LLC", "title_name": "Nereus LLC", "og_image": "og-image.png",
     "theme_css": """:root{--ink:#06233f;--ink-2:#0b3157;--ink-3:#174470;--paper:#f1f3f5;--paper-2:#e4e8ec;--line:#d3d9df;
 --accent:#c27a3a;--accent-ink:#8f5420;--accent-soft:#f6e6d6;--accent-light:#e8b07c;--sea:#3d6f99;--glow:rgba(194,122,58,.28)}
 .hero h1{max-width:12ch}
