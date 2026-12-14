@@ -24,11 +24,18 @@ kit.CONFIG.update({
     "home_title": "Nereus LLC | International Commodity Trading", "og_image": "og-image.png",
     "theme_css": """:root{--ink:#06233f;--ink-2:#0b3157;--ink-3:#174470;--paper:#f1f3f5;--paper-2:#e4e8ec;--line:#d3d9df;
 --accent:#c27a3a;--accent-ink:#8f5420;--accent-soft:#f6e6d6;--accent-light:#e8b07c;--sea:#3d6f99;--glow:rgba(194,122,58,.28)}
-.hero h1{max-width:12ch}""",
+.hero h1{max-width:12ch}
+@font-face{font-family:"Playfair Nereus";src:url(../fonts/playfair-nereus.woff2) format("woff2");font-weight:700;font-display:swap}
+.nereus-mark{display:inline-flex;align-items:baseline;gap:.6rem;color:var(--ink)}
+.nereus-mark b{font-family:"Playfair Nereus","Playfair Display",Georgia,serif;font-size:1.6rem;font-weight:700;letter-spacing:.03em}
+.nereus-mark small{font-size:.8rem;letter-spacing:.2em;opacity:.55}
+.site-footer .nereus-mark{color:#fff}""",
 })
 kit.setup(sys.argv)
 kit.CONFIG["email"] = ""  # no phone/email list in the generic footer column; the Contact column above lists both addresses
-kit.CONFIG["logo_html"] = f'<img class="logo" src="{u("/img/logo.png")}" alt="">'
+# The original header and footer show a text wordmark, not an image: "NEREUS" in Playfair Display Bold, then "LLC".
+kit.CONFIG["brand_text"] = False
+kit.CONFIG["logo_html"] = '<span class="nereus-mark"><b>NEREUS</b><small>LLC</small></span>'
 
 PRODUCTS = [
     ("plywood", "Plywood", "Premium-grade plywood sourced from trusted mills — available in birch, hardwood, and marine-grade varieties for construction and manufacturing."),
