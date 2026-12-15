@@ -58,7 +58,7 @@ body = f'''<section class="hero">{img("hero", "Global shipping port at golden ho
 </div></section>
 
 <section class="section" id="about"><div class="wrap split">
-  <div class="photo tall rv">{img("about", "Metal stock in a Nereus LLC warehouse", "(max-width: 860px) 100vw, 50vw")}</div>
+  <div class="photo tall rv">{img("about", "Plywood and timber stock in a warehouse", "(max-width: 860px) 100vw, 50vw")}</div>
   <div class="rv"><span class="label">About Nereus LLC</span><h2>Building Bridges in Global Trade</h2>
     <p class="lead">Based in the United States, Nereus LLC is a commodity trading company specializing in plywood, aluminum, bronze, and copper. We connect producers and manufacturers across continents, ensuring consistent quality and competitive pricing.</p>
     <p>With deep expertise in raw materials sourcing and international logistics, we serve as a dependable link in the global supply chain. Our commitment to transparency and reliability has earned us the trust of partners worldwide.</p></div>
