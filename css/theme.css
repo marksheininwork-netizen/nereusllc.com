@@ -2,7 +2,8 @@
 --accent:#c27a3a;--accent-ink:#8f5420;--accent-soft:#f6e6d6;--accent-light:#e8b07c;--sea:#3d6f99;--glow:rgba(194,122,58,.28)}
 .hero h1{max-width:12ch}
 @font-face{font-family:"Playfair Nereus";src:url(../fonts/playfair-nereus.woff2) format("woff2");font-weight:700;font-display:swap}
-.nereus-mark{display:inline-flex;align-items:baseline;gap:.6rem;color:var(--ink)}
-.nereus-mark b{font-family:"Playfair Nereus","Playfair Display",Georgia,serif;font-size:1.6rem;font-weight:700;letter-spacing:.03em}
-.nereus-mark small{font-size:.8rem;letter-spacing:.2em;opacity:.55}
+.nereus-mark{display:inline-flex;align-items:center;gap:.75rem;color:var(--ink)}
+.nereus-mark b{font-family:"Playfair Nereus","Playfair Display",Georgia,serif;font-size:1.5rem;line-height:2rem;font-weight:700;letter-spacing:.025em}
+.brand .nereus-mark small{display:inline-block;font-family:var(--body);font-size:.875rem;line-height:1.25rem;font-weight:400;letter-spacing:.1em;opacity:1;color:var(--muted)}
 .site-footer .nereus-mark{color:#fff}
+.site-footer .brand .nereus-mark small{color:rgba(255,255,255,.65)}
